@@ -116,6 +116,11 @@ main,
   margin-inline: auto;
 }
 
+/* Keeps the decorative glows from widening the page on phones. */
+#root {
+  overflow-x: clip;
+}
+
 section {
   padding-block: clamp(64px, 9vw, 112px);
 }
@@ -947,32 +952,47 @@ blockquote {
   color: var(--dim);
 }
 
-/* ---------- Certifications ---------- */
-.certs-block {
-  margin-top: clamp(40px, 6vw, 64px);
-  scroll-margin-top: 90px;
-}
-
-.certs-title {
-  margin-bottom: 18px;
-  font-family: var(--mono);
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--fg);
-}
-
+/* ---------- Certificates ---------- */
 .certs {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-  gap: 18px;
-  list-style: none;
+  --gap: 18px;
+  --per: 3; /* cards visible at once */
+}
+
+.certs-view {
+  overflow: hidden;
+  padding-block: 4px; /* room for the cards to lift on hover */
+  border-radius: 14px;
+  cursor: grab;
+  touch-action: pan-y; /* sideways swipes are ours, vertical ones still scroll the page */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.certs-view.dragging {
+  cursor: grabbing;
+}
+
+.certs-view:focus-visible,
+.cert-frame:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: -3px;
+}
+
+/* One step is a card plus its gap. Percentages here are of the visible width, so it resizes itself. */
+.certs-track {
+  --pos: 0;
+  display: flex;
+  gap: var(--gap);
+  transform: translate3d(calc(var(--pos) * -1 * (100% + var(--gap)) / var(--per)), 0, 0);
+  will-change: transform;
 }
 
 .cert {
+  flex: 0 0 calc((100% + var(--gap)) / var(--per) - var(--gap));
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 20px 22px;
+  overflow: hidden;
   transition: border-color 0.2s, transform 0.2s;
 }
 
@@ -981,7 +1001,58 @@ blockquote {
   transform: translateY(-3px);
 }
 
-.cert h4 {
+.cert-frame {
+  position: relative;
+  flex: none;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.414;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid var(--border);
+  background: var(--bar);
+  cursor: inherit;
+}
+
+.certs-view:not(.dragging) .cert-frame:not(.cert-blank) {
+  cursor: zoom-in;
+}
+
+/* Out of flow, so every frame keeps the same shape whatever the picture's proportions. */
+.cert-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Tall pages show their top part; the lightbox has the rest. */
+.cert-frame img.tall {
+  object-fit: cover;
+  object-position: top;
+}
+
+.cert-blank {
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 1.5rem;
+  text-align: center;
+  color: var(--dim);
+}
+
+.cert-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px 20px;
+}
+
+.cert h3 {
   font-family: var(--display);
   font-weight: 700;
   font-size: 0.98rem;
@@ -995,6 +1066,7 @@ blockquote {
 }
 
 .cert a {
+  align-self: flex-start;
   margin-top: auto;
   padding-top: 10px;
   font-family: var(--mono);
@@ -1005,6 +1077,123 @@ blockquote {
 
 .cert a:hover {
   color: var(--green);
+}
+
+.certs-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.certs-arrow {
+  width: 46px;
+  height: 46px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  font-family: var(--mono);
+  font-size: 18px;
+  color: var(--fg);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.certs-arrow:hover {
+  border-color: var(--pink);
+  color: var(--pink);
+}
+
+.certs-count {
+  min-width: 5ch;
+  font-family: var(--mono);
+  font-size: 14px;
+  text-align: center;
+  color: var(--dim);
+}
+
+.certs-count b {
+  color: var(--green);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.lightbox {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 64px 16px 20px;
+  border: 0;
+  background: rgba(12, 12, 12, 0.92);
+  color: var(--text);
+  overscroll-behavior: contain;
+}
+
+.lightbox[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.lightbox::backdrop {
+  background: transparent;
+}
+
+.lightbox img {
+  min-height: 0;
+  width: min(100%, 1400px);
+  flex: 0 1 auto;
+  object-fit: contain;
+}
+
+.lightbox p {
+  font-size: 15px;
+  text-align: center;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  font-size: 17px;
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  border-color: var(--pink);
+  color: var(--pink);
+}
+
+@media (max-width: 1000px) {
+  .certs {
+    --per: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .certs {
+    --gap: 14px;
+    --per: 1.15; /* one card and a peek of the next */
+  }
 }
 
 /* ---------- Stack + pipeline ---------- */

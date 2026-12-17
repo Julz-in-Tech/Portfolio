@@ -6,7 +6,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import { categories, certifications, profile, projects, skills, timeline, type Category } from "./data";
+import { categories, certificates, profile, projects, skills, timeline, type Category } from "./data";
 import { reducedMotion, useClock, type GitHubData } from "./hooks";
 
 type Line = { id: number; kind: "in" | "out"; node: ReactNode };
@@ -310,18 +310,18 @@ export default function Terminal({ gh, cv }: { gh: GitHubData; cv: boolean }) {
         return (
           <>
             <p className="c-comment"># ls certifications/</p>
-            {certifications.map((c) => (
-              <div key={c.name} className="t-block">
+            {certificates.map((c) => (
+              <div key={c.id} className="t-block">
                 <p>
-                  <span className="c-pink">{c.when}</span> <b className="c-green">{c.name}</b>
+                  <span className="c-pink">{c.date}</span> <b className="c-green">{c.title}</b>
                 </p>
                 <p className="c-dim">
                   {c.issuer}
-                  {c.link && (
+                  {(c.credentialUrl ?? c.image) && (
                     <>
                       {" · "}
-                      <a href={c.link} target="_blank" rel="noreferrer">
-                        {(c.linkLabel ?? "Credential").toLowerCase()} ↗
+                      <a href={c.credentialUrl ?? c.image} target="_blank" rel="noreferrer">
+                        {(c.linkLabel ?? "View certificate").toLowerCase()} ↗
                       </a>
                     </>
                   )}

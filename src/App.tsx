@@ -1,11 +1,12 @@
 import type { PointerEvent } from "react";
-import { certifications, profile, skills, timeline } from "./data";
+import { certificates, profile, skills, timeline } from "./data";
 import { useCv, useGitHub, useIntro, useReveal, useScrollProgress } from "./hooks";
+import Certificates from "./Certificates";
 import Pipeline from "./Pipeline";
 import Projects from "./Projects";
 import Terminal from "./Terminal";
 
-const NAV = ["work", "about", "stack", "terminal", "contact"];
+const NAV = ["work", "about", "certs", "stack", "terminal", "contact"];
 const CMD = "whoami";
 const [FIRST, LAST] = profile.name.toUpperCase().split(" ");
 const LETTERS = FIRST.length + LAST.length;
@@ -210,8 +211,8 @@ export default function App() {
                   <dd>live deployments</dd>
                 </div>
                 <div>
-                  <dt>3rd</dt>
-                  <dd>She Builds Hackathon</dd>
+                  <dt>3</dt>
+                  <dd>top-three hackathon finishes</dd>
                 </div>
                 <div>
                   <dt>{gh.stats.followers}</dt>
@@ -229,31 +230,24 @@ export default function App() {
               ))}
             </ol>
           </div>
+        </section>
 
-          <div id="certifications" className="certs-block">
-            <h3 className="certs-title" data-reveal>
-              <span className="c-green">$</span> ls certifications/
-            </h3>
-            <ul className="certs">
-              {certifications.map((c) => (
-                <li key={c.name} className="card cert" data-reveal>
-                  <span className="when">{c.when}</span>
-                  <h4>{c.name}</h4>
-                  <p>{c.issuer}</p>
-                  {c.link && (
-                    <a href={c.link} target="_blank" rel="noreferrer">
-                      {c.linkLabel ?? "Credential"} ↗
-                    </a>
-                  )}
-                </li>
-              ))}
-            </ul>
+        <section id="certs">
+          <div className="section-head" data-reveal>
+            <p className="eyebrow">03 // certificates</p>
+            <h2>
+              Proof of <span className="c-green">practice</span>
+            </h2>
+            <p>Swipe or drag to browse. Click one to read it full size.</p>
+          </div>
+          <div data-reveal>
+            <Certificates items={certificates} />
           </div>
         </section>
 
         <section id="stack">
           <div className="section-head" data-reveal>
-            <p className="eyebrow">03 // stack</p>
+            <p className="eyebrow">04 // stack</p>
             <h2>
               What I work <span className="c-pink">with</span>
             </h2>
@@ -275,7 +269,7 @@ export default function App() {
 
         <section id="terminal">
           <div className="section-head" data-reveal>
-            <p className="eyebrow">04 // terminal</p>
+            <p className="eyebrow">05 // terminal</p>
             <h2>
               Prefer the <span className="c-green">command line?</span>
             </h2>
@@ -287,7 +281,7 @@ export default function App() {
         </section>
 
         <section id="contact" className="contact" data-reveal>
-          <p className="eyebrow">05 // contact</p>
+          <p className="eyebrow">06 // contact</p>
           <h2>
             Let's build <span className="c-pink">something.</span>
           </h2>

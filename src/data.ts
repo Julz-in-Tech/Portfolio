@@ -46,6 +46,30 @@ const gh = (repo: string) => `https://github.com/${GITHUB_USER}/${repo}`;
 
 export const projects: Project[] = [
   {
+    slug: "siyakhula",
+    name: "Siyakhula",
+    blurb: "AI-verified crop funding on Solana, so small-scale African farmers can reach investors.",
+    detail:
+      "Farmers sign up by speaking instead of filling in forms. Gemini checks their collateral and crop photos, and a smart contract releases the money one milestone at a time, with 70% of the payout going to the farmer. A hackathon prototype built with my team.",
+    stack: ["React", "TypeScript", "Solana", "Rust / Anchor", "Gemini", "ElevenLabs", "Supabase"],
+    categories: ["fullstack", "ai"],
+    repo: "https://github.com/Aaliyah5D/siyakhula",
+    // Add the track name here once you have it, e.g. "1st place, <track> track · Dev3pack ..."
+    badge: "1st place in our track · Dev3pack Global Hackathon 2026",
+  },
+  {
+    slug: "kingapesa",
+    name: "KingaPesa",
+    blurb: "Supporting family across borders, with clear fees, three languages and patchy signal in mind.",
+    detail:
+      "Send money home and see the fee, the rate and what arrives before you confirm, or cover a need directly with airtime, electricity or a grocery voucher. Works in English, isiZulu and Shona, survives dropped connections without sending twice, and lets recipients protect their balance with a safety PIN. A hackathon prototype with simulated payments.",
+    stack: ["React", "Vite", "Python", "FastAPI", "SQLite", "Pytest"],
+    categories: ["fullstack", "security"],
+    repo: gh("kinga-pesa"),
+    live: "https://kinga-pesa.vercel.app",
+    badge: "3rd place · Mukuru SheHacks 2026",
+  },
+  {
     slug: "boikanyo-legacy",
     name: "Boikanyo Legacy",
     blurb: "A mobile-first marketing and ordering site for personalised kids' party packs.",
@@ -147,6 +171,16 @@ export const skills: { group: string; items: string[] }[] = [
 export const timeline: { when: string; title: string; text: string }[] = [
   {
     when: "2026",
+    title: "1st place in our track, Dev3pack Global Hackathon",
+    text: "Built Siyakhula with my team: AI-verified, milestone-based crop funding for small-scale African farmers.",
+  },
+  {
+    when: "2026",
+    title: "3rd place, Mukuru SheHacks",
+    text: "Mukuru × WeThinkCode_. Built KingaPesa with my team to make supporting family across borders simpler and clearer.",
+  },
+  {
+    when: "2026",
     title: "3rd place, She Builds Hackathon",
     text: "Cisco WISE × WeThinkCode_. Built Thuso with my team to protect job seekers from recruitment scams.",
   },
@@ -172,58 +206,106 @@ export const timeline: { when: string; title: string; text: string }[] = [
   },
 ];
 
-export type Certification = {
-  name: string;
+export type Certificate = {
+  /** Any short unique name. */
+  id: string;
+  title: string;
   issuer: string;
-  when: string;
-  /** Link to the credential (LinkedIn "Show credential" URL) or to the coursework. */
-  link?: string;
-  /** Text on the link. Defaults to "Credential". */
+  date: string;
+  /** Picture of the certificate, in public/certifications/. Without one, the card shows the issuer's name. */
+  image?: string;
+  /** Optional link: the issuer's "Show credential" page, a PDF, or the coursework. */
+  credentialUrl?: string;
+  /** Text on that link. Defaults to "Credential". */
   linkLabel?: string;
 };
 
-// Add a certificate or coursework URL (including a file under public/) in `link`.
-export const certifications: Certification[] = [
+// To add a certificate:
+//   1. Put a landscape picture of it (jpg, png or webp, about 1600px wide) in public/certifications/.
+//      Cover your ID number first: everything in public/ can be seen by anyone.
+//   2. Copy this block into the list below and fill it in. The order here is the order on the page.
+//
+//   {
+//     id: "my-certificate",
+//     title: "Name of the certificate",
+//     issuer: "Who issued it",
+//     date: "1 Jan 2027",
+//     image: "./certifications/my-certificate.jpg",
+//     credentialUrl: "https://...", // optional
+//   },
+export const certificates: Certificate[] = [
   {
-    name: "Introduction to Cybersecurity",
-    issuer: "Cisco Networking Academy",
-    when: "31 Aug 2026",
-    link: "./certifications/introduction-to-cybersecurity-cisco.pdf",
-    linkLabel: "View certificate",
+    id: "app-academy-uj",
+    title: "App Academy Digital Entrepreneurial Development Skills Programme",
+    issuer: "University of Johannesburg, Johannesburg Business School",
+    date: "6 Dec 2026",
+    image: "./certifications/app-academy-uj.webp",
   },
   {
-    name: "Intermediate Java",
-    issuer: "DataCamp",
-    when: "21 Mar 2026",
-    link: "./certifications/intermediate-java-datacamp.pdf",
-    linkLabel: "View certificate",
-  },
-  {
-    name: "GenAI Course for Software Engineers",
+    id: "wtc-transcript",
+    title: "Software Engineer NQF Level 6, Student Transcript",
     issuer: "WeThinkCode_",
-    when: "13 Mar 2026",
-    link: "./certifications/genai-course-software-engineers.pdf",
-    linkLabel: "View certificate",
+    date: "Issued 12 Nov 2026",
+    image: "./certifications/wethinkcode-transcript.webp",
+    credentialUrl: "./certifications/wethinkcode-transcript.pdf",
+    linkLabel: "Open all 4 pages",
   },
   {
-    name: "SheCodes Basics Certificate",
+    id: "canvathon-africa",
+    title: "Canvathon Africa, Certificate of Attendance",
+    issuer: "Canva",
+    date: "23 Sep 2026",
+    image: "./certifications/canvathon-africa.webp",
+  },
+  {
+    id: "cisco-cybersecurity",
+    title: "Introduction to Cybersecurity",
+    issuer: "Cisco Networking Academy",
+    date: "31 Aug 2026",
+    image: "./certifications/introduction-to-cybersecurity-cisco.webp",
+    credentialUrl: "./certifications/introduction-to-cybersecurity-cisco.pdf",
+    linkLabel: "Open PDF",
+  },
+  {
+    id: "datacamp-java",
+    title: "Intermediate Java",
+    issuer: "DataCamp",
+    date: "21 Mar 2026",
+    image: "./certifications/intermediate-java-datacamp.webp",
+    credentialUrl: "./certifications/intermediate-java-datacamp.pdf",
+    linkLabel: "Open PDF",
+  },
+  {
+    id: "wtc-genai",
+    title: "GenAI Course for Software Engineers",
+    issuer: "WeThinkCode_",
+    date: "13 Mar 2026",
+    image: "./certifications/genai-course-software-engineers.webp",
+    credentialUrl: "./certifications/genai-course-software-engineers.pdf",
+    linkLabel: "Open PDF",
+  },
+  {
+    id: "shecodes-basics",
+    title: "SheCodes Basics Certificate",
     issuer: "SheCodes",
-    when: "7 Feb 2026",
-    link: "./certifications/shecodes-basics.png",
-    linkLabel: "View certificate",
+    date: "7 Feb 2026",
+    image: "./certifications/shecodes-basics.webp",
   },
+  // These two have no picture yet. Add an `image` line to each once you have one.
   {
-    name: "Red Hat Enterprise Linux Technical Overview (RH024)",
+    id: "rh024",
+    title: "Red Hat Enterprise Linux Technical Overview (RH024)",
     issuer: "Red Hat",
-    when: "2026",
-    link: gh("Red-Hat-Enterprise-Linux-Technical-Overview-RH024-"),
+    date: "2026",
+    credentialUrl: gh("Red-Hat-Enterprise-Linux-Technical-Overview-RH024-"),
     linkLabel: "Coursework",
   },
   {
-    name: "FNB App Academy",
+    id: "fnb-app-academy",
+    title: "FNB App Academy",
     issuer: "FNB",
-    when: "2026",
-    link: gh("FNB-APP-ACADEMY"),
+    date: "2026",
+    credentialUrl: gh("FNB-APP-ACADEMY"),
     linkLabel: "Coursework",
   },
 ];
