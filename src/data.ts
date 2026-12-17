@@ -70,6 +70,17 @@ export const projects: Project[] = [
     badge: "3rd place · Mukuru SheHacks 2026",
   },
   {
+    slug: "mb-aviation",
+    name: "MB Aviation Solutions",
+    blurb: "Company website for an aviation services business at Lanseria International Airport.",
+    detail:
+      "Explains how the company arranges and pays for fuel, airport services and trip support for VVIP and operational aircraft. As you scroll, an altitude gauge takes you from 38,000 feet above the clouds down to the ground at the contact form.",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind", "Framer Motion", "Playwright"],
+    categories: ["fullstack"],
+    repo: gh("MB-Aviation"),
+    live: "https://mb-aviation-seven.vercel.app",
+  },
+  {
     slug: "boikanyo-legacy",
     name: "Boikanyo Legacy",
     blurb: "A mobile-first marketing and ordering site for personalised kids' party packs.",
